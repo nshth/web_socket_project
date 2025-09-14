@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Redis WebSocket Demo</title>
+</head>
+<body>
+<h1>Live Updates</h1>
+<div id="messages"></div>
+<input id="msgInput" placeholder="Type message"/>
+<button onclick="sendMsg()">Send</button>
+
+<script>
+let ws = new WebSocket("ws://localhost:8000/ws");
+ws.onmessage = (event) => {
+    const div = document.getElementById("messages");
+    div.innerHTML += "<p>" + event.data + "</p>";
+};
+
+function sendMsg(){
+    let input = document.getElementById("msgInput");
+    ws.send(input.value);
+    input.value = "";
+}
+</script>
+</body>
+</html>
